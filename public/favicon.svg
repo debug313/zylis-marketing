@@ -1,0 +1,18 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <!-- Solid teal background matching the main logo: hsl(187 100% 42%) = #00B4D8 -->
+  <rect width="32" height="32" rx="6" fill="hsl(187, 100%, 42%)"/>
+  
+  <!-- Lightning bolt - centered properly in the 32x32 square -->
+  <svg x="4" y="4" width="24" height="24" viewBox="0 0 24 24">
+    <g transform="scale(-1, 1) translate(-24, 0) rotate(25, 12, 12)">
+      <polygon 
+        points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" 
+        fill="white" 
+        stroke="white" 
+        stroke-width="2" 
+        stroke-linejoin="round" 
+        stroke-linecap="round"
+      />
+    </g>
+  </svg>
+</svg>

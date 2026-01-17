@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+    --primary: 187 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 30% 96%;
+    --secondary-foreground: 220 20% 20%;
+    --muted: 200 20% 96%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 200 30% 96%;
+    --accent-foreground: 220 20% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 20% 90%;
+    --input: 200 20% 90%;
+    --ring: 187 100% 42%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 200 20% 95%;
+    --card: 220 25% 10%;
+    --card-foreground: 200 20% 95%;
+    --popover: 220 25% 10%;
+    --popover-foreground: 200 20% 95%;
+    --primary: 187 90% 50%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 200 30% 15%;
+    --secondary-foreground: 200 20% 95%;
+    --muted: 200 25% 15%;
+    --muted-foreground: 200 15% 60%;
+    --accent: 200 30% 15%;
+    --accent-foreground: 200 20% 95%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 25% 18%;
+    --input: 200 25% 18%;
+    --ring: 187 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    @apply min-h-full;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.bg-gradient-landing {
+  background: linear-gradient(
+    180deg,
+    hsl(200, 80%, 92%) 0%,
+    hsl(190, 60%, 94%) 50%,
+    hsl(180, 40%, 96%) 100%
+  );
+}
+
+.text-gradient-hero {
+  background: linear-gradient(135deg, hsl(210, 80%, 45%) 0%, hsl(187, 100%, 38%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.2em;
+  display: inline-block;
+}
+
+.chip-purple {
+  color: hsl(270, 60%, 55%);
+}
+.chip-border-purple {
+  border-color: hsl(270, 60%, 75%) !important;
+}
+
+.chip-blue {
+  color: hsl(210, 80%, 50%);
+}
+.chip-border-blue {
+  border-color: hsl(210, 80%, 70%) !important;
+}
+
+.chip-teal {
+  color: hsl(187, 100%, 38%);
+}
+.chip-border-teal {
+  border-color: hsl(187, 100%, 60%) !important;
+}
+
+.chip-green {
+  color: hsl(142, 70%, 45%);
+}
+.chip-border-green {
+  border-color: hsl(142, 70%, 65%) !important;
+}
+
+.chip-rose {
+  color: hsl(350, 80%, 55%);
+}
+.chip-border-rose {
+  border-color: hsl(350, 80%, 75%) !important;
+}
+
+.chip-amber {
+  color: hsl(38, 92%, 50%);
+}
+.chip-border-amber {
+  border-color: hsl(38, 92%, 70%) !important;
+}

@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CreationPreviewCard from "../components/CreationPreviewCard";
+import HeroSection from "../components/HeroSection";
+import { Globe } from "lucide-react";
+
+type PublicCreation = {
+  name: string;
+  slug: string;
+  published_at: string | null;
+};
+
+type PublicCreationsResponse = {
+  creations: PublicCreation[];
+};
+
+let creations: PublicCreation[] = [];
+
+try {
+  const res = await fetch("https://api.zylis.ai/api/public/creations?limit=3");
+  if (res.ok) {
+    const data = (await res.json()) as PublicCreationsResponse;
+    creations = data.creations ?? [];
+  }
+} catch {
+  creations = [];
+}
+---
+
+<BaseLayout
+  title="Zylis - Build Apps with AI"
+  description="Create and publish web apps using AI. No coding required."
+>
+  <HeroSection client:load />
+
+  <div class="border-t bg-gray-50/50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-center gap-2 mb-4">
+          <Globe className="w-5 h-5 text-gray-500" />
+          <h2 class="text-lg font-semibold text-gray-900">Community Creations</h2>
+        </div>
+
+        {creations.length === 0 ? (
+          <div class="text-center py-8 text-gray-500">
+            <p class="text-sm">New creations are coming soon.</p>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {creations.map((creation) => (
+              <CreationPreviewCard name={creation.name} slug={creation.slug} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
