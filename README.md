@@ -1,55 +1,38 @@
 # zylis-marketing
 
-This folder is a standalone marketing website starter for `zylis.ai`.
+Standalone Astro-based marketing site experiment for `zylis.ai`.
 
-Purpose
-- Serve an indexable, people-first marketing site and blog (static HTML).
-- Keep product logic out of the marketing codebase.
-- Redirect user intent ("Sign in" and hero prompt submit) to `app.zylis.ai`.
+## Project Status
 
-Tech
-- Static site generator: Astro
-- Content: Markdown posts compiled to static HTML
-- Hosting target: Cloudflare Pages
+This repository is being open sourced as-is. It may or may not be in working condition. Most of the work here came from vibe-coding experiments by an engineer with very little coding experience, so expect rough edges, old assumptions, and some manual cleanup if you reuse it.
 
-## Quickstart (local)
+## Dependencies
 
-Requirements
 - Node.js 20+
+- npm
 
-Install
-- `npm install`
+## Local Run
 
-Run dev server
-- `npm run dev`
+Install dependencies:
 
-Build
-- `npm run build`
+```bash
+npm install
+```
 
-Preview built site
-- `npm run preview`
+Start the dev server:
 
-## Cloudflare Pages deploy (high level)
+```bash
+npm run dev
+```
 
-1) Create a new GitHub repo (example: `zylis-marketing`) and copy this folder into it.
-2) In Cloudflare: Workers & Pages -> Pages -> Create application -> Connect to Git -> select repo
-3) Build settings:
-- Build command: `npm ci && npm run build`
-- Output directory: `dist`
-4) Add custom domain: `zylis.ai`
+Build and preview:
 
-## Important behavior (zylis.ai -> app.zylis.ai)
+```bash
+npm run build
+npm run preview
+```
 
-- Header "Sign in" button links to:
-  - `https://app.zylis.ai/?signin=1`
-- Hero input submit redirects to:
-  - `https://app.zylis.ai/?prompt=<urlencoded>&signin=1`
+## Notes
 
-Note: `localStorage` is not shared across subdomains. The app must read the URL params and store the prompt in its own storage before opening Clerk.
-
-## Files you will edit most often
-
-- `src/pages/index.astro` (homepage markup)
-- `src/styles/index.css` (site styling)
-- `src/content/blog/*.md` (blog posts)
-
+- This repo is a static marketing site, not the application backend.
+- If you deploy it, review any hardcoded domain assumptions before using it as-is.
